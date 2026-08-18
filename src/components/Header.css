@@ -1,0 +1,144 @@
+@media (min-width:320px)  { 
+    /* smartphones, iPhone, portrait 480x320 phones */ 
+    body{
+        background-color:purple;
+        margin:0;
+        padding:0;
+        width: 100%;
+        }
+    #logo{
+            min-width: 290px;
+            width: 290px;
+        }
+    
+}
+
+@media (min-width:641px)  { 
+    /* portrait tablets, portrait iPad, landscape e-readers, landscape 800x480 or 854x480 phones */ 
+    body{
+        background-color:greenyellow;
+        }
+}
+
+@media (min-width:961px)  { 
+    /* tablet, landscape iPad, lo-res laptops ands desktops */ 
+body{
+background-color:white;
+margin:0;
+padding:0;
+width: 100%;
+}
+}
+
+
+.info{
+    display: flex;
+    flex-direction: row;
+    background-color:#eff5f2;
+    height: 30px;
+    justify-content: space-between;
+}
+
+.initial-info{
+    display: flex;
+    flex-direction: row;
+    font-family: "Quicksand", sans-serif;
+    font-size: 14px;
+    align-self: center;
+    gap: 15px;
+    color: #6c9c9c;
+    background-color: #eff5f2;
+
+}
+
+
+
+
+.socials{
+    display: flex;  
+    padding: 0 20px 0 0;
+}
+
+
+.socials-icons{ 
+    display: flex;
+    color: #6c9c9c;
+    width:20px;
+    height:20px;
+    align-self: center;  
+}
+
+
+.location,
+.email,
+.phone {
+    width:20px;
+    height:20px;
+    color: #c0dddb;
+}
+
+.logo-menu{
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+
+}
+
+.logo{
+    width: 15vw;
+    margin-top: 30px;
+    margin-left: 15px;
+    display: flex;
+    flex-direction: row;
+    height: 40px;
+}
+
+.glow{
+    font-size: 32px;
+    font-family: "Domine", serif;
+    font-optical-sizing: auto;
+    font-weight: 600;
+    font-style: bold;
+        color: #135747;
+  }
+
+  .back{
+    font-size: 32px;
+    font-family: "Domine", serif;
+    font-optical-sizing: auto;
+    font-style: normal;
+    color: #9ee642;
+  }
+
+  .menu{
+    display: flex;
+    flex-direction: row;
+    font-size: 14px;
+    font-family: "Domine", serif;
+    gap: 20px;
+    margin-top: 30px;
+    margin-right: 15px;
+    height: 40px;
+  }
+
+  .button-get-quote{
+    border-radius: 14px;
+    height: 26px;
+    background-color: #eff5f2;
+    border-style: solid;
+    border-color: #eff5f2;
+    color: #8bc0a6;
+  }
+
+  .getquote{
+    display: flex;
+    flex-direction: row;
+    width: 60vw;
+    height:60vh;
+    margin-top: 10px;
+    margin-right: 20vw;
+    margin-left: 20vw;
+    background-color: #eff5f2;
+    justify-content: space-between;
+}
+
