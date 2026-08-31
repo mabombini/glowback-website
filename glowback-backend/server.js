@@ -17,15 +17,27 @@ app.get("/", (req, res) => {
 app.post("/calculateQuote", async (req, res) => {
     const { name, email, address, dateOfService, pets, kitchenette, timePeriod, bedrooms, bathrooms, livingrooms, furnished, powder, laundry, garage, external, walls, windows, venitianBlinds, verticalBlinds, rollerBlinds, platationShutters, glassLouvres, extras, other, steamCleaning } = req.body
 
+    //Windows
     let finalForm = [
         { task: 'Windows/Tracks/Screens/Glass Louvres/Sills', quantity: (windows+glassLouvres), hours: (windows+glassLouvres)*15/60 },
     ]
 
     let totalTime = 0
 
+    let totalExtras = 0 
+
     let totalAreas = bedrooms + livingrooms 
     
-    let rate = 0
+    let rate = 57
+
+    //Pets
+
+    let totalPets = 0
+
+    if (pets == "yes")
+    {
+        finalForm.push({ task: 'Pets', quantity:1, hours: 0.75 })
+    }
 
     //Kitchen
 
@@ -133,32 +145,61 @@ app.post("/calculateQuote", async (req, res) => {
 
 
     //Extras 
+    let extrasString = "Extras: "
+    let extrasTotal = 0
     const extrasForm = []
 
     extras.map((extra) => {
+
         if (extra == "Fridge")
         {
+            extrasString += "Fridge, "
             extrasForm.push({task: 'Fridge', quantity:1, hours:0.75})
         }
         if (extra == "Pool glass fence")
-        {
+        {   
+            extrasString += "Pool glass fence, "
             extrasForm.push({task: 'Pool Glass Fence', quantity:1, hours:0.5})
         }
         if (extra == "Microwave")    
         {
+            extrasString += "Microwave, "
             extrasForm.push({task: 'Microwave', quantity:1, hours:0.25})
         }
         if (extra == "BBQ")
         {
+            extrasString += "BBQ, "
             extrasForm.push({task:'BBQ', quantity: 1, hours: 1.5})
         }
         if (extra == "Kitchenware / fully equipped kitchen")
         {
+            extrasString += "Kitchenware / fully equipped kitchen, "
             extrasForm.push({task:'Kitchenware / fully equipped kitchen', quantity: 1, hours: 0.5})
         }
     })
 
-    
+    extrasString = extrasString.slice(0, -2);
+
+    if (extrasString == "Extras")
+    {
+        extraString = "No"
+    }
+
+    finalForm.map((time) =>{
+        console.log('time inside map:', time.hours)
+        totalTime = totalTime + time.hours
+    })
+
+    extrasForm.map((extra) =>{
+        console.log('time inside map:', extra.hours)
+        totalExtras = totalExtras + extra.hours
+    })
+
+    totalTime = totalTime + totalExtras
+
+    let totalAud = Math.floor(totalTime * rate)
+
+    let totalGst = totalAud*1.1
 
     try{
                 
@@ -286,7 +327,7 @@ app.post("/calculateQuote", async (req, res) => {
         light switches, power points, surfaces, sink, floors, utensils when furnished)<br> 
 
         <h2>All electrical components of oven and range hood will be avoided to prevent damage to 
-        appliances.</h2> 
+        appliances.</
 
         &#10003; Bathroom (cupboards in & out, shower screen, shower tiles and grout, bathroom 
         tiles, mirrors, basin, vanity, exhaust fan, light fitting, light switches, power points, 
@@ -344,6 +385,9 @@ app.post("/calculateQuote", async (req, res) => {
         <br>
         <br>
         <br>
+	<br>
+	<br>
+	<br>
 
         <div class = "logo" style="position:relative; left:-32px">
 
@@ -368,7 +412,7 @@ app.post("/calculateQuote", async (req, res) => {
         </div>
 
         <div style="position: relative;">
-    Schedule: The job should take around ${livingrooms} hours to complete. 
+    Schedule: The job should take around ${totalTime} hours to complete. 
         <br>
         <br>
 
@@ -376,8 +420,6 @@ app.post("/calculateQuote", async (req, res) => {
 
 
         <table style= "width:100%; text-align:left; width:90vw;">
-        {finalForm.map((item) => {
-            })}
         <tr>
             <th style="width:50%; height:50px">Task</th>
             <th style="width:25%; height:50px">Quantity</th>
@@ -385,71 +427,71 @@ app.post("/calculateQuote", async (req, res) => {
         </tr>
         <tr style="height:50px">
             <td>Windows/Tracks/Screens/Sills</td>
-            <td>${bedrooms}</td>
-            <td></td>
+            <td>${finalForm[0].quantity}</td>
+            <td>${finalForm[0].hours}</td>
         </tr>
         <tr style="height:50px">
         <td>Kitchen</td>
-            <td>${bedrooms}</td>
-            <td>${bedrooms}</td>
+            <td>${finalForm[2].quantity}</td>
+            <td>${finalForm[2].hours}</td>
         </tr>
         <tr style="height:50px">
         <td>Bathroom</td>
-            <td>${bedrooms}</td>
-            <td>${bedrooms}</td>
+            <td>${finalForm[3].quantity}</td>
+            <td>${finalForm[3].hours}</td>
         </tr>
         <tr style="height:50px">
         <td>Bedroom</td>
-            <td>${bedrooms}</td>
-            <td>${bedrooms}</td>
+            <td>${finalForm[4].quantity}</td>
+            <td>${finalForm[4].hours}</td>
         </tr>
         <tr style="height:50px">
         <td>TV/Study/Dining/Living/Family rooms </td>
-            <td>${bedrooms}</td>
-            <td>${bedrooms}</td>
+            <td>${finalForm[5].quantity}</td>
+            <td>${finalForm[5].hours}</td>
         </tr>
         <tr style="height:50px">
         <td>Blinds</td>
-            <td>N/A</td>
-            <td>${bedrooms}</td>
+            <td>${totalBlinds}</td>
+            <td>${finalForm[6].hours}</td>
         </tr>
         <tr style="height:50px">
         <td>Walls/Doors/Frames/Skirtings/Cobwebs</td>
-            <td>N/A</td>
-            <td>${bedrooms}</td>
+            <td>${walls}</td>
+            <td>${finalForm[7].hours}</td>
         </tr>
         <tr style="height:50px">
         <td>Powder Room/Separate Toilet</td>
-            <td>${bedrooms}</td>
-            <td>${bedrooms}</td>
+            <td>${finalForm[8].quantity}</td>
+            <td>${finalForm[8].hours}</td>
         </tr>
         <tr style="height:50px">
         <td>Laundry</td>
-            <td>${bedrooms}</td>
-            <td>$${bedrooms}</td>
+            <td>${finalForm[9].quantity}</td>
+            <td>${finalForm[9].hours}</td>
         </tr>
         <tr style="height:50px">
         <td>Patios/Carports/Balconies/Entertaining Decks/Etc </td>
-            <td>N/A</td>
-            <td>${bedrooms}</td>
+            <td>${finalForm[10].quantity}</td>
+            <td>${finalForm[10].hours}</td>
         </tr>
         <tr style="height:50px">
         <td>Garage </td>
-            <td>${bedrooms}</td>
-            <td>${bedrooms}</td>
+            <td>${finalForm[11].quantity}</td>
+            <td>${finalForm[11].hours}</td>
         </tr>
         <tr style="height:50px">
-        <td>Extras - ${bedrooms}</td>
-            <td>N/A</td>
-            <td>${bedrooms}</td>
-        </tr>
-        <tr style="height:50px">
-        <td>Carpet Steam Cleaning</td>
-            <td>${bedrooms}</td>
-            <td>N/A</td>
+        <td>Extras</td>
+            <td>${extrasString}</td>
+            <td>${totalExtras}</td>
         </tr>
         </table>
-
+	<br>
+	<br>
+        <br>
+        <br>
+        <br>
+        <br>
         <br>
         <br>
         <br>
@@ -494,17 +536,8 @@ app.post("/calculateQuote", async (req, res) => {
 
         <tr style="height:50px">
             <td>Bond Clean</td>
-            <td>${bedrooms} AUD</td>
-
-        <tr style="height:50px">
-            <td>Carpet Clean</td>     
-            <td>$${bedrooms} AUD</td>
+            <td>${totalGst} AUD</td>
         </tr>
-
-        <tr style="height:50px">
-            <td style ="color:red; text-style:bold">Total price</td>
-            <td style ="color:red; text-style:bold">$${bedrooms} AUD</td>
-
         </table>
 
         <br>
@@ -548,6 +581,8 @@ app.post("/calculateQuote", async (req, res) => {
         <br>
         <br>
         <br>
+	<br>
+	<br>
         <br>
         <br>
 
@@ -621,6 +656,8 @@ app.post("/calculateQuote", async (req, res) => {
         <div class = "logo" style="position:relative; left:-32px">
 
 
+        
+        <br>
 
         <div style="position:relative; left:48px; color:#064042" >
         glow 
@@ -681,8 +718,6 @@ app.post("/calculateQuote", async (req, res) => {
 
         </div>
 
-
-
         </html>`;
 
         const browser = await puppeteer.launch({
@@ -740,7 +775,7 @@ app.post("/calculateQuote", async (req, res) => {
 
             <div style="color:black; text-style:bold;">
 
-            Hi, name!<br>
+            Hi, ${name}!<br>
             Please see attached the quote for bond cleaning you have requested.<br>
             <br>
             Feel free to contact us if you have any questions.<br>
